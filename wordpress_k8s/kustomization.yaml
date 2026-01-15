@@ -1,0 +1,13 @@
+resources:
+  - wordpress-deployment.yaml
+  - wordpress-service.yaml
+  - mariadb-deployment.yaml
+  - mariadb-service.yaml
+
+secretGenerator:
+- name: monpass
+  literals:
+  - pass=secret
+
+generatorOptions:
+  disableNameSuffixHash: true

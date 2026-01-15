@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels:
+    app: monsterstack
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: monsterstack
+      partie: redis
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: monsterstack
+        partie: redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:latest
+        ports:
+        - containerPort: 6379
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

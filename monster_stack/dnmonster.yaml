@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dnmonster
+  labels:
+    app: monsterstack
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: monsterstack
+      partie: dnmonster
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: monsterstack
+        partie: dnmonster
+    spec:
+      containers:
+      - name: dnmonster
+        image: amouat/dnmonster:1.0
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"

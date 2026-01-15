@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monstericon
+  labels:
+    app: monsterstack
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: monsterstack
+      partie: monstericon
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: monsterstack
+        partie: monstericon
+    spec:
+      containers:
+      - name: monstericon
+        image: tecpi/monster_icon:0.1
+        ports:
+        - containerPort: 9090
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /
+            port: 9090
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "50Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
